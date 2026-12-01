@@ -1,5 +1,7 @@
 # Keycat 桌宠 · 桌面应用
 
+[![build-windows](https://github.com/jinzicheng/keycat-pet/actions/workflows/build-windows.yml/badge.svg)](https://github.com/jinzicheng/keycat-pet/actions/workflows/build-windows.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 桌面上一只猫。**在任何软件里打字**，键帽就从它的键盘飞出来。
 
 透明窗口、无边框、始终置顶、不占任务栏，菜单栏/托盘图标里可以开关。
@@ -137,4 +139,5 @@ Windows 便携包脚本在 `tools/build-windows.ps1`。无网络时可执行 `np
 | 输入法组字过程 | 只认物理按键，拼音上屏前也能动 |
 | 全屏游戏 / 全屏视频 | 置顶窗口可能被全屏应用盖住 |
 | 未签名 | 首次打开会有安全提示；SignPath 申请中 |
+
 
