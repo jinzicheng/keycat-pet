@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keycat</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:transparent;overflow:hidden}
+  body{
+    -webkit-font-smoothing:antialiased;
+    user-select:none;-webkit-user-select:none;
+    cursor:grab;
+  }
+  body:active{cursor:grabbing}
+
+  #pet-slot{position:absolute;inset:0}
+  .pet-layer{
+    position:absolute;inset:0;width:100%;height:100%;
+    /* 整只猫都是拖动区域 */
+    -webkit-app-region:drag;
+  }
+
+  .hint{
+    position:absolute;left:0;right:0;bottom:6px;
+    text-align:center;
+    font:500 10.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+    color:rgba(60,54,42,.55);
+    pointer-events:none;
+    opacity:0;transition:opacity .3s;
+  }
+  .hint.on{opacity:1}
+
+  .warn{
+    position:absolute;left:10px;right:10px;top:10px;
+    padding:8px 10px;border-radius:10px;
+    background:rgba(255,250,240,.95);
+    box-shadow:0 6px 18px -8px rgba(60,52,32,.5), 0 0 0 1px rgba(60,52,32,.08);
+    font:500 11px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    color:#8a6b3f;text-align:center;
+    display:none;
+    pointer-events:none;
+  }
+  .warn.on{display:block}
+
+  .pause-badge{
+    position:absolute;left:50%;bottom:8px;transform:translateX(-50%);
+    padding:4px 9px;border-radius:999px;
+    background:rgba(40,36,28,.82);color:#fff;
+    font:500 10px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+    white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;
+  }
+  .pause-badge.on{opacity:1}
+</style>
+</head>
+<body>
+  <div id="pet-slot"></div>
+
+  <div class="hint" id="hint">鼠标移到哪，它就看哪 · 按住我拖动 · 右键托盘开启打字感应</div>
+  <div class="pause-badge" id="pauseBadge">已暂停反应 · 托盘可恢复</div>
+  <div class="warn" id="warn"></div>
+
+<script src="keycat.js"></script>
+<script>
+(() => {
+  const slot = document.getElementById('pet-slot');
+  const hint = document.getElementById('hint');
+  const warn = document.getElementById('warn');
+  const pauseBadge = document.getElementById('pauseBadge');
+
+  // 光标消息计数：主进程移动时 20fps、静止时 4fps。这个数在涨 = 主进程事件循环活着，
+  // 是区分「主进程卡死」和「只有钩子死了」的关键信号。
+  let cursorN = 0;
+  let paused = false;
+  let kc = null;
+  let currentVariant = '';
+
+  function normalizeVariant(value) {
+    return value === 'gray' ? 'gray' : 'black';
+  }
+
+  // 皮肤切换时只替换自定义元素，不重建主进程、不重装输入监听。
+  // 全局 IPC 回调只注册一次，始终操作当前的 kc。
+  function mountPet(variant) {
+    const nextVariant = normalizeVariant(variant);
+    if (kc && currentVariant === nextVariant) return;
+
+    const next = document.createElement('keycat-typing');
+    next.className = 'pet-layer';
+    next.setAttribute('bare', '');
+    next.setAttribute('variant', nextVariant);
+    next.setAttribute('accent', '#f6a72a');
+
+    const old = kc;
+    kc = next;
+    currentVariant = nextVariant;
+    if (old && old.parentNode) old.replaceWith(next);
+    else slot.appendChild(next);
+
+    kc.setActive(!paused);
+    kc.setSound(false);       // 桌宠默认静音
+  }
+
+  // 先挂默认皮肤；主进程随后会发来持久化的皮肤选择。
+  mountPet('black');
+
+  // 托盘「暂停反应」：保留猫的呼吸/眨眼/看鼠标，但不接收按键、不飞键帽。
+  if (window.keycat && window.keycat.onPaused) {
+    window.keycat.onPaused((p) => {
+      paused = !!p;
+      pauseBadge.classList.toggle('on', paused);
+      if (paused) hint.classList.remove('on');
+      if (kc) kc.setActive(!paused);
+    });
+  }
+
+  if (window.keycat && window.keycat.onVariant) {
+    window.keycat.onVariant((variant) => mountPet(variant));
+  }
+
+  // 首次操作提示只出现一次；之后不再反复打扰。
+  let hintSeen = false;
+  try { hintSeen = localStorage.getItem('keycat-hint-seen') === '1'; } catch (_) {}
+  if (!hintSeen) {
+    setTimeout(() => hint.classList.add('on'), 600);
+    setTimeout(() => {
+      hint.classList.remove('on');
+      try { localStorage.setItem('keycat-hint-seen', '1'); } catch (_) {}
+    }, 7000);
+  }
+
+  // 全局按键 → 键帽
+  if (window.keycat) {
+    window.keycat.onKey((code) => {
+      if (paused || !kc) return;
+      // 回执里带上渲染进程自己的状态：是否被判成隐藏、有没有焦点、出过多少帧。
+      // 这能直接区分「IPC 没送到」和「送到了但画不出来」。
+      if (window.keycat.logKey) {
+        window.keycat.logKey({
+          code,
+          vis: document.visibilityState,
+          focus: document.hasFocus(),
+          frames: kc.frameCount(),
+        });
+      }
+      // pressSoft：90ms 内若渲染层刚处理过真实 DOM keydown，就跳过 IPC 的重复键
+      kc.pressSoft(code, '');
+      hint.classList.remove('on');
+    });
+
+    if (window.keycat.onKeyUp) {
+      window.keycat.onKeyUp((code) => {
+        if (paused || !kc) return;
+        kc.release(code);
+      });
+    }
+
+    // 主进程心跳回执：主进程据此判断渲染层是不是停摆了
+    if (window.keycat.onTick) {
+      window.keycat.onTick((seq) => {
+        window.keycat.tock({
+          seq,
+          vis: document.visibilityState,
+          focus: document.hasFocus(),
+          frames: kc ? kc.frameCount() : 0,
+          state: kc && kc.getState ? kc.getState() : null,
+          cursor: cursorN,
+        });
+      });
+    }
+
+    // 全局鼠标位置 → 瞳孔跟着走（不受窗口大小限制）
+    window.keycat.onCursor((pt) => {
+      cursorN++;
+      if (!pt || !kc) return;
+      const cx = window.screenX + window.innerWidth / 2;
+      const cy = window.screenY + window.innerHeight / 2;
+      // 600px 作为「看得到」的半径，超出就贴边
+      const nx = Math.max(-1, Math.min(1, (pt.x - cx) / 600));
+      const ny = Math.max(-1, Math.min(1, (pt.y - cy) / 600));
+      kc.setPointer(nx, ny);
+    });
+
+    window.keycat.onHookStatus((ok) => {
+      if (!ok) return;
+      warn.textContent = '打字感应已开启，在任何软件里打字试试';
+      warn.classList.add('on');
+      setTimeout(() => warn.classList.remove('on'), 4000);
+    });
+  }
+})();
+</script>
+</body>
+</html>

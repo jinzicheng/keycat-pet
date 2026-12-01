@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.userdata/
+userdata/
+*.zip
+*.7z
+*.exe
+*.dll
+*.pdb
+*.log
+*.pfx
+*.p12
+*.cer
+*.key
+*.pem
+
+# 内部交接/诊断文件，不进入公开仓库
+交接文档.md
+交接提示词.md
+cerr.log
+run*.log
+pack-mac*.log
+
+# 旧实验脚本
+tools/min*.js
+tools/z*.js
+tools/plain.js
+tools/hooktest*.js
+tools/symtest*
+tools/*.log

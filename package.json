@@ -1,0 +1,22 @@
+{
+  "name": "keycat-pet",
+  "productName": "Keycat",
+  "version": "1.0.0",
+  "description": "桌面上的一只猫：打字时键帽从它的键盘飞出来",
+  "main": "main.js",
+  "author": "Keycat",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-packager . Keycat --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/icon.ico",
+    "pack:mac": "electron-packager . Keycat --platform=darwin --arch=arm64 --out=dist --overwrite --asar --icon=assets/icon.icns",
+    "pack:win:portable": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-windows.ps1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.4"
+  }
+}
