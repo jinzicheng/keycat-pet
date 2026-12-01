@@ -48,6 +48,11 @@ app/               ← 应用代码
 
 当前正在申请 SignPath Foundation 的免费开源代码签名；审核通过后发布包会带可信签名。
 
+## Download / Privacy / Reputation
+
+- Download: [DOWNLOAD.md](DOWNLOAD.md)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
+- Reputation and verification: [REPUTATION.md](REPUTATION.md)
 ## Code signing policy
 
 Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
@@ -139,5 +144,6 @@ Windows 便携包脚本在 `tools/build-windows.ps1`。无网络时可执行 `np
 | 输入法组字过程 | 只认物理按键，拼音上屏前也能动 |
 | 全屏游戏 / 全屏视频 | 置顶窗口可能被全屏应用盖住 |
 | 未签名 | 首次打开会有安全提示；SignPath 申请中 |
+
 
 
