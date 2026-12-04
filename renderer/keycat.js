@@ -291,9 +291,9 @@
 
     <!-- 圆润身体 -->
     <g id="body" style="transform-box:fill-box;transform-origin:50% 100%">
-      <path d="M540 868 C 694 868 766 986 766 1138 C 766 1284 692 1342 540 1342
-               C 388 1342 314 1284 314 1138 C 314 986 386 868 540 868 Z" fill="url(#furBody)"/>
-      <ellipse cx="540" cy="1188" rx="126" ry="150" fill="#d8d5cd" opacity="0.52"/>
+      <path d="M540 892 C 664 892 716 1004 704 1122 C 694 1242 642 1342 540 1342
+               C 438 1342 386 1242 376 1122 C 364 1004 416 892 540 892 Z" fill="url(#furBody)"/>
+      <ellipse cx="540" cy="1190" rx="104" ry="145" fill="#d8d5cd" opacity="0.52"/>
     </g>
 
     <!-- 大圆头 -->
@@ -1172,6 +1172,7 @@
     console.warn('[keycat] 自定义元素注册失败（不影响 Keycat.Scene）:', e && e.message);
   }
 })();
+
 
 
 
