@@ -1229,18 +1229,22 @@ function buildTray() {
           catch (e) { d = { key: 'error', title: '诊断失败', detail: String(e && e.message || e) }; }
           const dir = APP_DIR;
           const isWin = process.platform === 'win32';
+          const isMac = process.platform === 'darwin';
           dialog.showMessageBox({
             type: d.key === 'ok' ? 'info' : 'warning',
             message: d.title,
             detail: d.detail + '\n\n当前程序目录（加白名单用）：\n' + dir
               + '\n\n焦点内按键=' + focusedKeyCount + '  失焦按键=' + unfocusedKeyCount
               + '  主进程=' + nativeKeyCount + '  文件通道=' + hookKeyCount,
-            buttons: isWin ? ['复制白名单路径', '知道了'] : ['知道了'],
+            buttons: isWin ? ['复制白名单路径', '知道了'] : isMac ? ['打开辅助功能设置', '知道了'] : ['知道了'],
             defaultId: isWin ? 1 : 0,
             cancelId: isWin ? 1 : 0,
           }).then(function (r) {
             if (isWin && r.response === 0) {
               try { clipboard.writeText(dir); log('[keycat] 已复制白名单路径 ' + dir); } catch (_) {}
+            }
+            if (isMac && r.response === 0) {
+              try { shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'); } catch (_) {}
             }
           });
         },
