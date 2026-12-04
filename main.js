@@ -914,6 +914,7 @@ function createWindow() {
     movable: true,
     hasShadow: false,
     skipTaskbar: true,
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     fullscreenable: false,
     maximizable: false,
     minimizable: false,
@@ -1061,6 +1062,7 @@ function openPanel() {
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: false,
+    icon: path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
