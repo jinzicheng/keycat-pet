@@ -46,7 +46,7 @@ app/               ← 应用代码
 
 第一次运行 Windows SmartScreen 可能提示「未知发布者」→ 点「更多信息」→「仍要运行」。
 
-当前正在申请 SignPath Foundation 的免费开源代码签名；审核通过后发布包会带可信签名。
+2026-12-01 SignPath Foundation 申请未通过，原因是项目公开可见度不足；当前 Windows 包仍未签名。
 
 ## Download / Privacy / Reputation
 
@@ -55,12 +55,7 @@ app/               ← 应用代码
 - Reputation and verification: [REPUTATION.md](REPUTATION.md)
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-- Authors / committers: Keycat maintainer
-- Reviewers: Keycat maintainer
-- Approvers: Keycat maintainer
-- Privacy: Keycat only reads keyboard events to animate the desktop pet. It does not record, store, or upload typed content.
+Keycat currently has no trusted code-signing certificate. The SignPath Foundation application was not approved on 2026-12-01 because the project did not yet meet the Foundation's public-visibility requirements. Windows builds remain unsigned until a commercial certificate or paid signing service is available.
 
 详见 `CODE_SIGNING_POLICY.md` 和 `docs/代码签名.md`。
 
@@ -143,7 +138,8 @@ Windows 便携包脚本在 `tools/build-windows.ps1`。无网络时可执行 `np
 | 没给「辅助功能」权限（Mac） | 猫不动，但其他功能正常 |
 | 输入法组字过程 | 只认物理按键，拼音上屏前也能动 |
 | 全屏游戏 / 全屏视频 | 置顶窗口可能被全屏应用盖住 |
-| 未签名 | 首次打开会有安全提示；SignPath 申请中 |
+| 未签名 | 首次打开会有安全提示；SignPath Foundation 申请未通过 |
+
 
 
 

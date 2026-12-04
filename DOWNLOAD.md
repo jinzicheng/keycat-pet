@@ -12,9 +12,7 @@ Keycat is currently distributed as a Windows portable build produced by GitHub A
 
 ## Code signing
 
-Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-
-Keycat is applying for SignPath Foundation code signing. Until the application is approved, the downloadable build is unsigned and Windows SmartScreen may show an unknown publisher warning.
+Keycat currently has no trusted code-signing certificate. The SignPath Foundation application was not approved on 2026-12-01 because the project did not yet meet the Foundation's public-visibility requirements. Until a commercial certificate or paid signing service is available, the downloadable build is unsigned and Windows SmartScreen may show an unknown publisher warning.
 
 ## Build from source
 
@@ -24,3 +22,4 @@ npm run pack:win:portable
 ```
 
 The build script compiles `hookserver.cs` with the .NET Framework C# compiler and packages the Electron app. No prebuilt binary from a third party is required.
+
