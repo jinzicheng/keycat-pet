@@ -67,6 +67,7 @@ try { app.setPath('userData', DATA_DIR); } catch (_) {}
 const LOG_DIR = DATA_DIR;
 const LOCK_PATH = path.join(DATA_DIR, 'keycat.lock');
 const SHOW_REQUEST_PATH = path.join(DATA_DIR, 'keycat-show-request');
+const PANEL_REQUEST_PATH = path.join(DATA_DIR, 'keycat-panel-request');
 const LOCK_TOKEN = process.pid + '-' + Date.now();
 
 /* 单实例锁必须在打开日志/配置之前获取：
@@ -127,6 +128,9 @@ const isPrimaryInstance = acquireFileLock();
 if (!isPrimaryInstance) {
   // 第二次启动不创建窗口，只给已运行实例留一个“请显示”信号。
   try { fs.writeFileSync(SHOW_REQUEST_PATH, String(Date.now()), 'utf8'); } catch (_) {}
+  if (process.argv.indexOf('--panel') >= 0) {
+    try { fs.writeFileSync(PANEL_REQUEST_PATH, String(Date.now()), 'utf8'); } catch (_) {}
+  }
   app.exit(0);
   return;
 }
@@ -243,7 +247,9 @@ function saveCfg() {
 }
 
 let win = null;
+let panelWin = null;
 let tray = null;
+let panelReqSeen = 0;
 let hookRunning = false;
 let hookKeyCount = 0;
 let keyQueue = [];
@@ -875,7 +881,6 @@ function setWindowScale(value) {
 
 function setVariant(value) {
   const next = normalizeVariant(value);
-  if (cfg.variant === next) return;
   cfg.variant = next;
   saveCfg();
   if (win && !win.isDestroyed()) {
@@ -1015,6 +1020,110 @@ function setPaused(next) {
   log('[keycat] 反应' + (paused ? '已暂停' : '已恢复'));
 }
 
+/* ---------------- 控制面板 ---------------- */
+function getPanelState() {
+  let d = { key: '?', label: '键盘监听诊断' };
+  try { d = inputDiag(); } catch (_) {}
+  return {
+    visible: !!(win && !win.isDestroyed() && win.isVisible()),
+    paused: paused,
+    variant: normalizeVariant(cfg.variant),
+    scale: normalizeScale(cfg.scale),
+    clickThrough: clickThrough,
+    hookRunning: !!hookRunning,
+    platform: process.platform,
+    diagKey: d.key,
+    diagLabel: d.label,
+  };
+}
+
+function sendPanelState() {
+  if (!panelWin || panelWin.isDestroyed()) return;
+  try { panelWin.webContents.send('keycat:panel-state', getPanelState()); } catch (_) {}
+}
+
+function openPanel() {
+  if (panelWin && !panelWin.isDestroyed()) {
+    try { panelWin.show(); panelWin.focus(); } catch (_) {}
+    sendPanelState();
+    return;
+  }
+  panelWin = new BrowserWindow({
+    width: 468,
+    height: 690,
+    minWidth: 420,
+    minHeight: 600,
+    frame: false,
+    transparent: true,
+    backgroundColor: '#00000000',
+    show: false,
+    resizable: true,
+    maximizable: false,
+    fullscreenable: false,
+    skipTaskbar: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  try { panelWin.setMenuBarVisibility(false); } catch (_) {}
+  panelWin.loadFile(path.join(__dirname, 'renderer', 'panel.html'));
+  panelWin.once('ready-to-show', function () {
+    try { panelWin.show(); panelWin.focus(); } catch (_) {}
+    sendPanelState();
+  });
+  panelWin.webContents.on('did-finish-load', sendPanelState);
+  try {
+    panelWin.webContents.setWindowOpenHandler(function () { return { action: 'deny' }; });
+  } catch (_) {}
+  panelWin.on('closed', function () { panelWin = null; });
+}
+
+function handlePanelAction(action, value) {
+  switch (action) {
+    case 'show-cat':
+      if (win && !win.isDestroyed()) { userHidden = false; try { win.showInactive(); } catch (_) { win.show(); } }
+      break;
+    case 'hide-cat':
+      if (win && !win.isDestroyed()) { userHidden = true; win.hide(); }
+      break;
+    case 'toggle-paused':
+      setPaused(!paused);
+      break;
+    case 'toggle-clickthrough':
+      clickThrough = !clickThrough;
+      if (win && !win.isDestroyed()) win.setIgnoreMouseEvents(clickThrough, { forward: true });
+      break;
+    case 'set-variant':
+      setVariant(value);
+      break;
+    case 'set-scale':
+      setWindowScale(Number(value));
+      break;
+    case 'reset-position':
+      resetWindowPosition();
+      break;
+    case 'open-logs':
+      try { shell.openPath(LOG_DIR); } catch (_) {}
+      break;
+    case 'open-accessibility':
+      try { shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'); } catch (_) {}
+      break;
+    case 'open-input-monitoring':
+      try { shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent'); } catch (_) {}
+      break;
+    case 'quit':
+      app.quit();
+      return;
+    case 'close-panel':
+      if (panelWin && !panelWin.isDestroyed()) panelWin.close();
+      return;
+  }
+  sendPanelState();
+}
+
 /* ---------------- 托盘 ---------------- */
 function buildTray() {
   let icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray.png'));
@@ -1023,6 +1132,8 @@ function buildTray() {
 
   const refresh = function () {
     tray.setContextMenu(Menu.buildFromTemplate([
+      { label: '打开控制面板', click: openPanel },
+      { type: 'separator' },
       {
         label: '显示 / 隐藏',
         click: function () {
@@ -1246,8 +1357,22 @@ app.whenReady().then(function () {
   log('[keycat] whenReady');
   if (process.platform === 'darwin' && app.dock) app.dock.hide();
 
+  /* macOS 首次启动主动弹系统辅助功能授权窗口。
+   * 这不是测试，也不是自动授权；只是把用户从“找系统设置”里省出来。
+   * 10.14 只有辅助功能；10.15+ 还需要输入监控。 */
+  if (process.platform === 'darwin') {
+    try {
+      const sp = require('electron').systemPreferences;
+      macAxTrusted = sp.isTrustedAccessibilityClient(true);
+      log('[keycat] macOS 启动时辅助功能授权=' + macAxTrusted);
+    } catch (e) {
+      log('[keycat] macOS 辅助功能授权提示失败：' + (e && e.message));
+    }
+  }
+
   try { createWindow(); log('[keycat] 窗口已创建'); }
   catch (e) { log('[keycat] 创建窗口失败 ' + (e && e.stack || e)); }
+  if (process.argv.indexOf('--panel') >= 0) openPanel();
 
   /* 第二实例的唤醒信号走文件，不依赖命名管道；受限环境也能用。 */
   showRequestTimer = setInterval(function () {
@@ -1260,6 +1385,12 @@ app.whenReady().then(function () {
           try { win.showInactive(); } catch (_) { win.show(); }
           log('[keycat] 收到第二实例唤醒请求');
         }
+      }
+      const pseq = Number(fs.readFileSync(PANEL_REQUEST_PATH, 'utf8')) || 0;
+      if (pseq > panelReqSeen) {
+        panelReqSeen = pseq;
+        openPanel();
+        log('[keycat] 收到控制面板请求');
       }
     } catch (_) {}
   }, 600);
@@ -1418,6 +1549,9 @@ app.on('before-quit', function () {
 
 ipcMain.on('keycat:quit', function () { app.quit(); });
 
+ipcMain.handle('keycat:panel-state', function () { return getPanelState(); });
+ipcMain.on('keycat:panel-action', function (_e, action, value) { handlePanelAction(action, value); });
+
 /* 渲染层自己的 DOM keydown（猫窗口有焦点时）也算子真实按键。
  * 单独一条通道，不与 onKey 回执混在一起 —— 只用于更新「最近真实键」自证时间戳。
  * 注意：DOM 按键由渲染层直接 press()，不在这里入队，避免和全局监听重复飞键帽
@@ -1451,6 +1585,17 @@ ipcMain.on('keycat:set-clickthrough', function (_e, on) {
   clickThrough = !!on;
   if (win) win.setIgnoreMouseEvents(!!on, { forward: true });
 });
+
+
+
+
+
+
+
+
+
+
+
 
 
 

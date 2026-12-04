@@ -21,5 +21,11 @@ contextBridge.exposeInMainWorld('keycat', {
   realKey: () => ipcRenderer.send('keycat:realkey'),
   setClickThrough: (on) => ipcRenderer.send('keycat:set-clickthrough', on),
   quit: () => ipcRenderer.send('keycat:quit'),
+  // 控制面板：读取状态、执行动作、接收状态推送
+  panelState: () => ipcRenderer.invoke('keycat:panel-state'),
+  panelAction: (action, value) => ipcRenderer.send('keycat:panel-action', action, value),
+  onPanelState: (cb) => ipcRenderer.on('keycat:panel-state', (_e, state) => cb(state)),
   platform: process.platform,
 });
+
+

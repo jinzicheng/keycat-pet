@@ -83,8 +83,6 @@
   // 全局 IPC 回调只注册一次，始终操作当前的 kc。
   function mountPet(variant) {
     const nextVariant = normalizeVariant(variant);
-    if (kc && currentVariant === nextVariant) return;
-
     const next = document.createElement('keycat-typing');
     next.className = 'pet-layer';
     next.setAttribute('bare', '');
@@ -192,3 +190,4 @@
 </script>
 </body>
 </html>
+

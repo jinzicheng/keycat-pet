@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keycat 控制面板</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:transparent;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+.panel{position:absolute;inset:10px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#fbf7ee,#f3ecdd);box-shadow:0 24px 70px -20px rgba(42,34,20,.55),0 0 0 1px rgba(70,55,30,.12);display:flex;flex-direction:column;color:#2e2a22}
+header{-webkit-app-region:drag;position:relative;padding:16px 18px 10px;display:flex;align-items:center;gap:12px}header button{-webkit-app-region:no-drag}.brand{padding-right:42px}
+.logo{width:44px;height:44px;border-radius:14px;background:#1c1b19;display:grid;place-items:center}.logo img{width:34px;height:34px;object-fit:contain}
+.brand h1{margin:0;font-size:19px}.brand p{margin:2px 0 0;font-size:11px;color:#8b806e}
+.close{position:absolute;right:14px;top:14px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(50,40,25,.06);color:#6c6252;font-size:20px;cursor:pointer}
+main{flex:1;overflow:auto;padding:0 16px 12px}
+.hero{border-radius:20px;padding:16px;background:#25231f;color:#fff}.status{display:flex;align-items:center;gap:8px;font-size:12px;color:#d9d2c3}
+.dot{width:9px;height:9px;border-radius:50%;background:#8c8577}.dot.ok{background:#8fd36b}.dot.warn{background:#f0b34a}.dot.bad{background:#ef6b61}
+.hero-actions{display:flex;gap:10px;margin-top:14px}.hero-actions button{flex:1;border:0;border-radius:14px;padding:11px;font:600 13px/1 inherit;cursor:pointer}
+.primary{background:#f0a33a;color:#2a1d08}.ghost{background:rgba(255,255,255,.1);color:#fff}
+.card{margin-top:12px;background:rgba(255,255,255,.72);border:1px solid rgba(80,62,35,.08);border-radius:18px;padding:14px}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9a8d78}
+.row{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;padding:10px 2px;font:500 14px/1.2 inherit;color:#332e25;cursor:pointer}.row+.row{border-top:1px solid rgba(80,62,35,.07)}
+.switch{width:42px;height:24px;border-radius:999px;background:#d7cfc0;position:relative;transition:.18s}.switch::after{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.18s}.switch.on{background:#f0a33a}.switch.on::after{transform:translateX(18px)}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:10px}.skin{border:1px solid rgba(80,62,35,.1);border-radius:15px;background:#fffdf8;padding:11px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:7px;color:#3a3328}.skin.active{border-color:#e49a31;box-shadow:0 0 0 3px rgba(240,163,58,.16)}
+.swatch{width:100%;height:38px;border-radius:10px;display:block}.swatch.black{background:linear-gradient(135deg,#262421,#0d0c0b)}.swatch.gray{background:linear-gradient(135deg,#c9c9cf,#8f8f98)}
+.skin b{font-size:13px}.skin small{font-size:10px;color:#9b8f7b}
+.segments{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.segments button{border:1px solid rgba(80,62,35,.1);background:#fffdf8;border-radius:11px;padding:9px 4px;font:600 12px/1 inherit;color:#5a5042;cursor:pointer}.segments button.active{background:#2b2823;border-color:#2b2823;color:#fff}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools button{border:1px solid rgba(80,62,35,.1);background:#fffdf8;border-radius:12px;padding:10px 8px;font:500 12px/1.2 inherit;color:#4a4134;cursor:pointer}.tools .wide{grid-column:1/-1}.tools .danger{color:#b0473e}
+footer{padding:10px 20px 16px;font-size:10.5px;color:#958874;text-align:center}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:rgba(90,70,40,.18);border-radius:8px}
+</style></head>
+<body><div class="panel">
+<header><div class="logo"><img src="../assets/icon.png" alt=""></div><div class="brand"><h1>Keycat</h1><p>桌面上的打字猫</p></div><button class="close" data-action="close-panel" title="关闭">×</button></header>
+<main>
+<section class="hero"><div class="status"><span class="dot" id="dot"></span><span id="statusText">正在读取状态…</span></div><div class="hero-actions"><button class="primary" data-action="show-cat">显示猫</button><button class="ghost" data-action="hide-cat">隐藏猫</button></div></section>
+<section class="card"><h2>行为</h2><button class="row" data-action="toggle-paused"><span>暂停反应</span><span class="switch" id="pauseSwitch"></span></button><button class="row" data-action="toggle-clickthrough"><span>鼠标穿透</span><span class="switch" id="clickSwitch"></span></button></section>
+<section class="card"><h2>皮肤</h2><div class="skins"><button class="skin" data-action="set-variant" data-value="black"><span class="swatch black"></span><b>黑猫</b><small>经典黑猫</small></button><button class="skin" data-action="set-variant" data-value="gray"><span class="swatch gray"></span><b>果果</b><small>圆头灰猫</small></button></div></section>
+<section class="card"><h2>大小</h2><div class="segments"><button data-action="set-scale" data-value="0.8">80%</button><button data-action="set-scale" data-value="1">100%</button><button data-action="set-scale" data-value="1.2">120%</button><button data-action="set-scale" data-value="1.5">150%</button></div></section>
+<section class="card"><h2>工具</h2><div class="tools"><button data-action="reset-position">重置位置</button><button data-action="open-logs">日志目录</button><button class="wide" id="axBtn" data-action="open-accessibility" hidden>打开辅助功能设置</button><button class="wide" id="imBtn" data-action="open-input-monitoring" hidden>打开输入监控设置（10.15+）</button><button class="wide danger" data-action="quit">退出 Keycat</button></div></section>
+</main><footer id="footer">键盘监听状态会显示在这里</footer></div>
+<script>
+(()=>{
+const $=(id)=>document.getElementById(id);
+const M={ok:['全局键盘正常','ok'],'focus-only':['只有猫聚焦时收键','warn'],'blocked-all':['全局键盘被拦截','bad'],waiting:['等待按键中…','idle'],off:['打字感应未开启','idle'],paused:['反应已暂停','idle']};
+function render(s){if(!s)return;const p=M[s.diagKey]||['状态未知','idle'];$('statusText').textContent=p[0];$('dot').className='dot '+p[1];$('footer').textContent=s.diagLabel||'';$('pauseSwitch').classList.toggle('on',!!s.paused);$('clickSwitch').classList.toggle('on',!!s.clickThrough);document.querySelectorAll('[data-action="set-variant"]').forEach(b=>b.classList.toggle('active',b.dataset.value===s.variant));document.querySelectorAll('[data-action="set-scale"]').forEach(b=>b.classList.toggle('active',Math.abs(Number(b.dataset.value)-Number(s.scale))<0.01));const mac=s.platform==='darwin';$('axBtn').hidden=!mac;$('imBtn').hidden=!mac}
+async function refresh(){try{if(window.keycat&&window.keycat.panelState)render(await window.keycat.panelState())}catch(_){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;try{if(window.keycat&&window.keycat.panelAction)window.keycat.panelAction(b.dataset.action,b.dataset.value)}catch(_){}setTimeout(refresh,120)});
+if(window.keycat&&window.keycat.onPanelState)window.keycat.onPanelState(render);refresh();
+})();
+</script></body></html>
+

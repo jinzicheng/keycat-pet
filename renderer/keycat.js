@@ -254,31 +254,7 @@
       <stop offset="1" stop-color="#d8d5cd" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- 胸口白毛：不是纯白，压暖压灰，自上而下再暗一点 -->
-    <linearGradient id="chestFur" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f4f1ea"/>
-      <stop offset="0.45" stop-color="#eae5da"/>
-      <stop offset="1" stop-color="#d8d1c3"/>
-    </linearGradient>
-    <!-- 下巴白毛：明显比胸口灰一档、暖一点，往下淡出 -->
-    <linearGradient id="chinFur" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d3ccc0" stop-opacity="1"/>
-      <stop offset="0.5" stop-color="#dcd6ca" stop-opacity="0.8"/>
-      <stop offset="1" stop-color="#e9e4d9" stop-opacity="0"/>
-    </linearGradient>
-    <!-- 白/灰交界用这个模糊做羽化，模拟毛的过渡 -->
-    <filter id="furEdge" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="5"/>
-    </filter>
-    <!-- 更外一层、更淡的羽化，让白毛边缘再散开一点 -->
-    <filter id="furEdgeSoft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="13"/>
-    </filter>
-    <!-- 白毛内部的杂色斑块用这个大羽化，看不出形状边界 -->
-    <filter id="furMottle" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="22"/>
-    </filter>
-  </defs>
+      </defs>
 
   <!-- 背景（transparent 模式下整组隐藏） -->
   <g class="bg">
@@ -302,136 +278,78 @@
   <ellipse class="halo" cx="560" cy="900" rx="470" ry="420" fill="url(#halo)"/>
   <ellipse class="halo-strong" cx="540" cy="1010" rx="390" ry="450" fill="url(#haloStrong)"/>
 
-  <!-- 猫：果果 -->
+  <!-- 猫：果果（圆头大眼版，参考图配色） -->
   <g id="cat">
-    <!-- 蓬松尾巴 -->
+    <!-- 条纹尾巴 -->
     <g id="tail" style="transform-box:fill-box;transform-origin:12% 88%">
-      <path d="M676 1214 C 784 1226 846 1150 844 1058 C 843 1010 820 982 796 990"
-            fill="none" stroke="#a6a6ac" stroke-width="60" stroke-linecap="round"/>
-      <ellipse cx="846" cy="1046" rx="30" ry="40" fill="#b2b2b8" transform="rotate(18 846 1046)"/>
-      <ellipse cx="836" cy="1116" rx="26" ry="34" fill="#a0a0a6" transform="rotate(8 836 1116)"/>
-      <ellipse cx="800" cy="1172" rx="30" ry="26" fill="#b2b2b8"/>
+      <path d="M686 1210 C 800 1224 862 1136 844 1036 C 834 982 802 954 778 968"
+            fill="none" stroke="#9b9ba3" stroke-width="58" stroke-linecap="round"/>
+      <path d="M824 1120 C 842 1098 848 1072 842 1048" fill="none" stroke="#7e7e88" stroke-width="13" stroke-linecap="round" opacity="0.9"/>
+      <path d="M836 1074 C 848 1054 850 1034 844 1016" fill="none" stroke="#7e7e88" stroke-width="13" stroke-linecap="round" opacity="0.9"/>
+      <path d="M818 1162 C 836 1140 844 1118 842 1096" fill="none" stroke="#7e7e88" stroke-width="13" stroke-linecap="round" opacity="0.9"/>
     </g>
 
-    <!-- 身体 -->
+    <!-- 圆润身体 -->
     <g id="body" style="transform-box:fill-box;transform-origin:50% 100%">
-      <path d="M382 930 C 368 1060 356 1210 356 1290 C 356 1332 418 1350 540 1350
-               C 662 1350 724 1332 724 1290 C 724 1210 712 1060 698 930 Z" fill="url(#furBody)"/>
-      <path d="M540 1010 C 606 1010 652 1086 652 1200 C 652 1300 606 1350 540 1350
-               C 474 1350 428 1300 428 1200 C 428 1086 474 1010 540 1010 Z" fill="url(#belly)" opacity="0.45"/>
+      <path d="M540 868 C 694 868 766 986 766 1138 C 766 1284 692 1342 540 1342
+               C 388 1342 314 1284 314 1138 C 314 986 386 868 540 868 Z" fill="url(#furBody)"/>
+      <ellipse cx="540" cy="1188" rx="126" ry="150" fill="#d8d5cd" opacity="0.52"/>
     </g>
 
-    <!-- 头 -->
+    <!-- 大圆头 -->
     <g id="head" style="transform-box:fill-box;transform-origin:50% 100%">
       <!-- 耳朵 -->
-      <path d="M404 776 L 420 640 L 512 716 Z" fill="#9d9da3" stroke="#9d9da3" stroke-width="26" stroke-linejoin="round"/>
-      <path d="M676 776 L 660 640 L 568 716 Z" fill="#9d9da3" stroke="#9d9da3" stroke-width="26" stroke-linejoin="round"/>
-      <path d="M428 754 L 436 676 L 492 720 Z" fill="#d9a3a8"/>
-      <path d="M652 754 L 644 676 L 588 720 Z" fill="#d9a3a8"/>
+      <path d="M382 742 L 358 566 L 506 650 Z" fill="#9d9da3" stroke="#9d9da3" stroke-width="24" stroke-linejoin="round"/>
+      <path d="M698 742 L 722 566 L 574 650 Z" fill="#9d9da3" stroke="#9d9da3" stroke-width="24" stroke-linejoin="round"/>
+      <path d="M402 716 L 392 614 L 474 662 Z" fill="#e7a6ad"/>
+      <path d="M678 716 L 688 614 L 606 662 Z" fill="#e7a6ad"/>
 
-      <!-- 脸颊毛缕：基部在脸颊、梢部往下扫，左右严格镜像 -->
-      <g fill="#b4b4ba">
-        <path d="M367.2 804.1 Q344.5 822.6 331 852 Q362.2 843.4 384 823.9Z"/>
-        <path d="M360.1 822.8 Q331.9 845 314.8 880.7 Q353.2 871 380.4 847.6Z"/>
-        <path d="M356.9 843.6 Q326.1 870.8 308.7 912.5 Q351.7 898.6 381.3 870Z"/>
-        <path d="M357.7 866 Q329.1 898.1 316.5 943.7 Q359.5 923.9 386.6 890.6Z"/>
-        <path d="M363.4 890.7 Q344.6 924.2 343.2 967.1 Q378 942 395.2 907.5Z"/>
-        <path d="M374.7 916.1 Q368.7 947 380.1 980.7 Q401.9 952.5 406.2 921.4Z"/>
-        <path d="M392.7 940 Q398.5 965.3 418.3 986.9 Q425 958.4 417.8 933.5Z"/>
-        <path d="M712.8 804.1 Q735.5 822.6 749 852 Q717.8 843.4 696 823.9Z"/>
-        <path d="M719.9 822.8 Q748.1 845 765.2 880.7 Q726.8 871 699.6 847.6Z"/>
-        <path d="M723.1 843.6 Q753.9 870.8 771.3 912.5 Q728.3 898.6 698.7 870Z"/>
-        <path d="M722.3 866 Q750.9 898.1 763.5 943.7 Q720.5 923.9 693.4 890.6Z"/>
-        <path d="M716.6 890.7 Q735.4 924.2 736.8 967.1 Q702 942 684.8 907.5Z"/>
-        <path d="M705.3 916.1 Q711.3 947 699.9 980.7 Q678.1 952.5 673.8 921.4Z"/>
-        <path d="M687.3 940 Q681.5 965.3 661.7 986.9 Q655 958.4 662.2 933.5Z"/>
+      <!-- 脸颊毛 -->
+      <g fill="#a9a9b0">
+        <path d="M370 806 Q330 816 304 846 Q346 844 382 832 Z"/>
+        <path d="M358 840 Q318 858 298 894 Q344 884 386 864 Z"/>
+        <path d="M356 876 Q324 904 316 946 Q354 924 388 900 Z"/>
+        <path d="M710 806 Q750 816 776 846 Q734 844 698 832 Z"/>
+        <path d="M722 840 Q762 858 782 894 Q736 884 694 864 Z"/>
+        <path d="M724 876 Q756 904 764 946 Q726 924 692 900 Z"/>
       </g>
 
       <!-- 脸 -->
-      <path d="M540 700 C 656 700 730 762 730 852 C 730 950 656 1006 540 1006
-               C 424 1006 350 950 350 852 C 350 762 424 700 540 700 Z" fill="url(#furHead)"/>
-      <path d="M540 700 C 656 700 730 762 730 852 C 730 950 656 1006 540 1006
-               C 424 1006 350 950 350 852 C 350 762 424 700 540 700 Z" fill="url(#furGloss)" opacity="0.7"/>
+      <path d="M540 638 C 704 638 766 730 766 836 C 766 948 682 998 540 998
+               C 398 998 314 948 314 836 C 314 730 376 638 540 638 Z" fill="url(#furHead)"/>
+      <path d="M540 638 C 704 638 766 730 766 836 C 766 948 682 998 540 998
+               C 398 998 314 948 314 836 C 314 730 376 638 540 638 Z" fill="url(#furGloss)" opacity="0.65"/>
 
-      <!-- 白色下巴 + 胸口毛
-           两层白，颜色刻意不同：
-             · 下巴偏暖偏暗（#efeae0），往下淡出
-             · 胸口偏亮，并且自上而下微微变暗（chestFur 渐变）
-           两层整体套 furEdge 模糊，所以白毛和灰毛的交界是渐变过渡，不是硬边。
-           左右仍按 x' = 1080 - x 严格镜像。 -->
-      <g>
-        <!-- 外层：淡白、大羽化，白毛往灰毛里散开的那一圈 -->
-        <g filter="url(#furEdgeSoft)" opacity="0.75">
-          <path d="M540 956
-                   C 556 958 568 966 578 980
-                   C 600 1010 616 1052 626 1100
-                   C 634 1140 638 1190 640 1240
-                   L 640 1280 L 440 1280 L 440 1240
-                   C 442 1190 446 1140 454 1100
-                   C 464 1052 480 1010 502 980
-                   C 512 966 524 958 540 956 Z" fill="#f2eee6"/>
-        </g>
-        <!-- 内层：胸口白（渐变），小羽化 -->
-        <g filter="url(#furEdge)">
-          <path d="M540 956
-                   C 556 958 568 966 578 980
-                   C 600 1010 616 1052 626 1100
-                   C 634 1140 638 1190 640 1240
-                   L 640 1280 L 440 1280 L 440 1240
-                   C 442 1190 446 1140 454 1100
-                   C 464 1052 480 1010 502 980
-                   C 512 966 524 958 540 956 Z" fill="url(#chestFur)"/>
-
-          <!-- 白毛内部的杂色斑：深浅不一的暖灰，把纯色打散 -->
-          <g filter="url(#furMottle)">
-            <ellipse cx="516" cy="1016" rx="48" ry="32" fill="#dfd8c9" opacity="0.55"/>
-            <ellipse cx="578" cy="1058" rx="42" ry="36" fill="#cec7b7" opacity="0.5"/>
-            <ellipse cx="502" cy="1116" rx="46" ry="42" fill="#e8e2d5" opacity="0.55"/>
-            <ellipse cx="592" cy="1172" rx="40" ry="38" fill="#d5cdbd" opacity="0.45"/>
-            <ellipse cx="524" cy="1216" rx="54" ry="44" fill="#e2dbcc" opacity="0.5"/>
-            <ellipse cx="566" cy="1000" rx="30" ry="22" fill="#f2eee6" opacity="0.6"/>
-          </g>
-
-          <!-- 下巴那层白：比胸口灰一档，压在最上面 -->
-          <path d="M540 956
-                   C 556 958 568 966 578 980
-                   C 598 1008 610 1046 618 1090
-                   L 462 1090
-                   C 470 1046 482 1008 502 980
-                   C 512 966 524 958 540 956 Z" fill="url(#chinFur)"/>
-        </g>
-      </g>
-
-      <!-- 眼睛 -->
+      <!-- 大绿眼 -->
       <g id="eyeL" class="eye" style="transform-box:fill-box;transform-origin:50% 50%">
-        <ellipse cx="472" cy="858" rx="62" ry="66" fill="#b9c46e"/>
-        <ellipse class="pupil" cx="472" cy="864" rx="25" ry="47" fill="#17170f"/>
-        <circle cx="455" cy="832" r="12" fill="#ffffff" opacity="0.9"/>
+        <ellipse cx="454" cy="826" rx="72" ry="82" fill="#c6dc4d"/>
+        <ellipse cx="454" cy="836" rx="30" ry="58" fill="#151515"/>
+        <circle cx="434" cy="790" r="16" fill="#ffffff" opacity="0.95"/>
+        <circle cx="468" cy="862" r="7" fill="#ffffff" opacity="0.9"/>
       </g>
       <g id="eyeR" class="eye" style="transform-box:fill-box;transform-origin:50% 50%">
-        <ellipse cx="608" cy="858" rx="62" ry="66" fill="#b9c46e"/>
-        <ellipse class="pupil" cx="608" cy="864" rx="25" ry="47" fill="#17170f"/>
-        <circle cx="591" cy="832" r="12" fill="#ffffff" opacity="0.9"/>
+        <ellipse cx="626" cy="826" rx="72" ry="82" fill="#c6dc4d"/>
+        <ellipse cx="626" cy="836" rx="30" ry="58" fill="#151515"/>
+        <circle cx="606" cy="790" r="16" fill="#ffffff" opacity="0.95"/>
+        <circle cx="640" cy="862" r="7" fill="#ffffff" opacity="0.9"/>
       </g>
 
-      <!-- 鼻子 + 嘴 -->
-      <path d="M540 918 L 522 934 C 528 948 552 948 558 934 Z" fill="#d99aa0"/>
-      <path d="M540 946 L 540 956" stroke="#8a8a90" stroke-width="3.4" stroke-linecap="round"/>
-      <path d="M540 956 C 528 968 512 962 508 952" fill="none" stroke="#8a8a90" stroke-width="3.4" stroke-linecap="round"/>
-      <path d="M540 956 C 552 968 568 962 572 952" fill="none" stroke="#8a8a90" stroke-width="3.4" stroke-linecap="round"/>
-
-      <!-- 胡须：每侧 3 根，同一原点扇形散开，左右严格镜像 -->
-      <g stroke="#fbfaf6" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0.92">
-        <path d="M416 910 Q366.5 889.4 313.1 884.4"/>
-        <path d="M416 936 Q356 936 296 936"/>
-        <path d="M416 962 Q366.5 982.6 313.1 987.6"/>
-        <path d="M664 910 Q713.5 889.4 766.9 884.4"/>
-        <path d="M664 936 Q724 936 784 936"/>
-        <path d="M664 962 Q713.5 982.6 766.9 987.6"/>
+      <!-- 粉鼻、嘴、胡须 -->
+      <path d="M540 896 L 521 913 Q540 927 559 913 Z" fill="#e7a0a8"/>
+      <path d="M540 927 L 540 940" stroke="#8a8a90" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M540 940 C 526 954 510 948 506 938" fill="none" stroke="#8a8a90" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M540 940 C 554 954 570 948 574 938" fill="none" stroke="#8a8a90" stroke-width="3.4" stroke-linecap="round"/>
+      <g stroke="#fbfaf6" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0.95">
+        <path d="M410 900 Q348 884 286 882"/>
+        <path d="M410 924 Q342 924 274 926"/>
+        <path d="M410 948 Q348 964 286 968"/>
+        <path d="M670 900 Q732 884 794 882"/>
+        <path d="M670 924 Q738 924 806 926"/>
+        <path d="M670 948 Q732 964 794 968"/>
       </g>
-      <g fill="#fbfaf6" opacity="0.7">
-        <circle cx="430" cy="908" r="3"/><circle cx="426" cy="932" r="3"/><circle cx="434" cy="956" r="3"/>
-        <circle cx="650" cy="908" r="3"/><circle cx="654" cy="932" r="3"/><circle cx="646" cy="956" r="3"/>
+      <g fill="#fbfaf6" opacity="0.75">
+        <circle cx="424" cy="900" r="3"/><circle cx="420" cy="924" r="3"/><circle cx="428" cy="948" r="3"/>
+        <circle cx="656" cy="900" r="3"/><circle cx="660" cy="924" r="3"/><circle cx="652" cy="948" r="3"/>
       </g>
     </g>
   </g>
@@ -442,17 +360,17 @@
     <g id="kbKeys"></g>
   </g>
 
-  <!-- 前爪（比身体略深，能看出是四肢；白手套） -->
+  <!-- 前爪：压在键盘上的白手套 -->
   <g id="armL" class="arm" style="transform-box:fill-box;transform-origin:50% 0%">
-    <path d="M452 1140 C 450 1230 452 1290 454 1318" fill="none" stroke="#94949a" stroke-width="68" stroke-linecap="round"/>
-    <ellipse cx="454" cy="1318" rx="38" ry="32" fill="#f4f2ee"/>
-    <path d="M434 1330 L 434 1314 M 454 1336 L 454 1318 M 474 1330 L 474 1314"
+    <path d="M462 1120 C 456 1200 458 1264 460 1300" fill="none" stroke="#9b9ba3" stroke-width="76" stroke-linecap="round"/>
+    <ellipse cx="460" cy="1318" rx="42" ry="32" fill="#f4f2ee"/>
+    <path d="M440 1330 L 440 1314 M 460 1336 L 460 1318 M 480 1330 L 480 1314"
           stroke="#c3bdb2" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
   </g>
   <g id="armR" class="arm" style="transform-box:fill-box;transform-origin:50% 0%">
-    <path d="M628 1140 C 630 1230 628 1290 626 1318" fill="none" stroke="#94949a" stroke-width="68" stroke-linecap="round"/>
-    <ellipse cx="626" cy="1318" rx="38" ry="32" fill="#f4f2ee"/>
-    <path d="M606 1330 L 606 1314 M 626 1336 L 626 1318 M 646 1330 L 646 1314"
+    <path d="M618 1120 C 624 1200 622 1264 620 1300" fill="none" stroke="#9b9ba3" stroke-width="76" stroke-linecap="round"/>
+    <ellipse cx="620" cy="1318" rx="42" ry="32" fill="#f4f2ee"/>
+    <path d="M600 1330 L 600 1314 M 620 1336 L 620 1318 M 640 1330 L 640 1314"
           stroke="#c3bdb2" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
   </g>
 
@@ -1190,19 +1108,37 @@
 
   /* ---------------- 自定义元素外壳 ---------------- */
   class KeycatTyping extends HTMLElement {
-    static get observedAttributes() { return ['autoplay', 'accent', 'transparent', 'sound']; }
+    static get observedAttributes() { return ['autoplay', 'accent', 'transparent', 'sound', 'variant']; }
 
     constructor() {
       super();
-      this._s = new KeycatScene(this, { variant: this.getAttribute('variant') || 'black' });
+      this._s = null;
     }
 
-    connectedCallback() { this._s.start(); }
-    disconnectedCallback() { this._s.destroy(); }
+    connectedCallback() {
+      // 自定义元素的构造函数会在 setAttribute 之前执行；
+      // 必须等到连接 DOM、属性已经写入后再创建场景，否则永远拿到默认 black。
+      if (!this._s) {
+        this._s = new KeycatScene(this, { variant: this.getAttribute('variant') || 'black' });
+      }
+      this._s.start();
+    }
+
+    disconnectedCallback() {
+      if (this._s) this._s.destroy();
+      this._s = null;
+    }
 
     attributeChangedCallback(name, oldV, newV) {
       if (!this._s) return;
-      if (name === 'accent' && newV) this._s.setAccent(newV);
+      if (name === 'variant') {
+        const next = newV || 'black';
+        if (this._s._variant !== next) {
+          this._s.destroy();
+          this._s = new KeycatScene(this, { variant: next });
+          this._s.start();
+        }
+      } else if (name === 'accent' && newV) this._s.setAccent(newV);
       else if (name === 'transparent') this._s._applyViewBox();
       else if (name === 'sound') this._s.setSound(newV !== null);
       else if (name === 'autoplay') {
@@ -1236,3 +1172,6 @@
     console.warn('[keycat] 自定义元素注册失败（不影响 Keycat.Scene）:', e && e.message);
   }
 })();
+
+
+
