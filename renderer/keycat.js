@@ -249,10 +249,11 @@
       <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.12"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d8d5cd" stop-opacity="0.85"/>
+    <radialGradient id="bellyGlow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#d8d5cd" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#d8d5cd" stop-opacity="0.28"/>
       <stop offset="1" stop-color="#d8d5cd" stop-opacity="0"/>
-    </linearGradient>
+    </radialGradient>
 
       </defs>
 
@@ -291,9 +292,10 @@
 
     <!-- 偏窄长的身体 -->
     <g id="body" style="transform-box:fill-box;transform-origin:50% 100%">
-      <path d="M540 892 C 664 892 716 1004 704 1122 C 694 1242 642 1342 540 1342
-               C 438 1342 386 1242 376 1122 C 364 1004 416 892 540 892 Z" fill="url(#furBody)"/>
-      <ellipse cx="540" cy="1190" rx="104" ry="145" fill="#d8d5cd" opacity="0.45"/>
+      <path d="M540 900 C 612 900 656 922 668 958 L 692 1268
+               C 696 1312 646 1342 540 1342 C 434 1342 384 1312 388 1268
+               L 412 958 C 424 922 468 900 540 900 Z" fill="url(#furBody)"/>
+      <ellipse cx="540" cy="1190" rx="104" ry="145" fill="url(#bellyGlow)"/>
     </g>
 
     <!-- 头：比上一版小，宽略大于高 -->
